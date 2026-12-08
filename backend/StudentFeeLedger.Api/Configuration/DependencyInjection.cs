@@ -32,6 +32,7 @@ public static class DependencyInjection
         services.AddScoped<IHealthCheckService, HealthCheckService>();
         services.AddScoped<IBranchService, BranchService>();
         services.AddScoped<IProgramService, ProgramService>();
+        services.AddScoped<IAdmissionService, AdmissionService>();
 
         services.AddCors(options =>
         {
