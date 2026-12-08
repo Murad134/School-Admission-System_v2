@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using StudentFeeLedger.Api.Application.Interfaces;
+using StudentFeeLedger.Api.Application.Services;
 using StudentFeeLedger.Api.Infrastructure.Caching;
 using StudentFeeLedger.Api.Infrastructure.Health;
 using StudentFeeLedger.Api.Infrastructure.Persistence;
@@ -29,6 +30,8 @@ public static class DependencyInjection
             sp.GetRequiredService<ILogger<RedisConnectionProvider>>()));
 
         services.AddScoped<IHealthCheckService, HealthCheckService>();
+        services.AddScoped<IBranchService, BranchService>();
+        services.AddScoped<IProgramService, ProgramService>();
 
         services.AddCors(options =>
         {
